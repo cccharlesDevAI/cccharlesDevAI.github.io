@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automadomotique & Réparation BBC</title>
+    
+    <!-- Tailwind CSS pour le style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration des couleurs personnalisées basées sur le logo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#003b5c', /* Bleu foncé du texte */
+                        'brand-light': '#00a8b5', /* Cyan/Teal du logo */
+                        'brand-mid': '#007a93',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(90deg, #003b5c, #00a8b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #003b5c 0%, #007a93 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 168, 181, 0.2);
+            border-color: #00a8b5;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-light selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo dynamique (Utilisez le nom de votre fichier image ici s'il est dans le même dossier) -->
+                <div class="flex items-center gap-3">
+                    <img src="image_6015cb.jpg" alt="Logo Automadomotique" class="h-14 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <!-- Texte de secours si l'image ne charge pas -->
+                    <span class="hidden font-bold text-xl tracking-tight text-brand-dark leading-tight">
+                        AUTOMADOMOTIQUE<br><span class="text-sm font-semibold text-brand-light">& RÉPARATION BBC</span>
+                    </span>
+                </div>
+                
+                <!-- Liens Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#services" class="text-gray-600 hover:text-brand-light font-medium transition-colors">Services</a>
+                    <a href="#expertise" class="text-gray-600 hover:text-brand-light font-medium transition-colors">Expertise & IA</a>
+                    <a href="#apropos" class="text-gray-600 hover:text-brand-light font-medium transition-colors">À Propos</a>
+                    <a href="mailto:brandbc18@gmail.com" class="bg-brand-dark hover:bg-brand-light text-white px-5 py-2.5 rounded-lg font-medium transition-colors duration-300 shadow-md">
+                        Me Contacter
+                    </a>
+                </div>
+
+                <!-- Menu Mobile (Bouton) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-dark hover:text-brand-light focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile (Contenu) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-light hover:bg-gray-50 rounded-md">Services</a>
+                <a href="#expertise" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-light hover:bg-gray-50 rounded-md">Expertise & IA</a>
+                <a href="#apropos" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-light hover:bg-gray-50 rounded-md">À Propos</a>
+                <a href="mailto:brandbc18@gmail.com" class="block mt-4 text-center bg-brand-dark text-white px-5 py-3 rounded-lg font-medium">Me Contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-light/10 text-brand-dark text-sm font-semibold mb-6">
+                    <i class="fas fa-microchip text-brand-light"></i>
+                    Technologie, Domotique & Réparation
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 mb-6 leading-tight">
+                    L'innovation sur mesure, <br class="hidden md:block">
+                    <span class="gradient-text">de la réparation à l'IA.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed">
+                    Je donne vie à vos projets technologiques. Réparation d'électronique, automatisation de votre maison, écosystèmes connectés ou projets avancés en Intelligence Artificielle.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="mailto:brandbc18@gmail.com" class="bg-brand-dark hover:bg-brand-mid text-white text-lg px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope"></i> Discuter de votre projet
+                    </a>
+                    <a href="#services" class="bg-white border-2 border-gray-200 hover:border-brand-light text-brand-dark text-lg px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2">
+                        Découvrir mes services <i class="fas fa-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Services Professionnels</h2>
+                <div class="w-20 h-1 bg-brand-light mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                    Des solutions adaptées à vos besoins du quotidien jusqu'aux concepts les plus pointus.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Réparation -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-brand-dark/10 rounded-xl flex items-center justify-center text-brand-dark text-2xl mb-6">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Réparation Électronique</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Diagnostic et réparation de petits objets électroniques.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Remplacement de batteries</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Soudure de fils (hors micro-soudure)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Remplacement de pièces défectueuses</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Réparation de luminaires</li>
+                    </ul>
+                </div>
+
+                <!-- Domotique -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-brand-light/10 rounded-xl flex items-center justify-center text-brand-light text-2xl mb-6">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Domotique & Automatisation</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Rendez votre environnement intelligent et réactif à vos besoins grâce à l'intégration de microcontrôleurs spécialisés.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Systèmes sur mesure (Toute la gamme ESP32 incl. CAM, Arduino)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Éclairage intelligent (couleur, tamisation)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Serveur web local & interface utilisateur</li>
+                    </ul>
+                </div>
+
+                <!-- Nature Connectée -->
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center text-green-600 text-2xl mb-6">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Écosystèmes Automatisés</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Gestion autonome pour vos plantes, terrariums et aquariums.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Arrosage automatique connecté</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Suivi des données en temps réel</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-brand-light mt-1"></i> Contrôle : lumière, température, humidité</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Avertissement Haute Tension & Planification -->
+            <div class="mt-12 bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm max-w-4xl mx-auto relative overflow-hidden">
+                <div class="absolute left-0 top-0 bottom-0 w-2 bg-brand-dark"></div>
+                <div class="flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-14 h-14 shrink-0 bg-yellow-100 text-yellow-600 rounded-xl flex items-center justify-center text-2xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Conception de Systèmes & Hauts Voltages</h3>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Je peux réaliser des systèmes complexes requérant de plus hauts voltages. Je prends en charge la conception des plans complets, l'architecture du système ainsi que la gestion et l'approvisionnement des pièces.
+                        </p>
+                        <div class="bg-red-50 text-red-800 p-4 md:p-5 rounded-xl text-sm border border-red-100 leading-relaxed shadow-inner">
+                            <i class="fas fa-exclamation-triangle mr-2 text-red-600 text-base"></i>
+                            <strong>Avis de sécurité et responsabilité :</strong> L'ajout et l'installation finale de projets impliquant le haut voltage nécessitent obligatoirement l'expertise d'un <strong>électricien agréé</strong>. Sous peine de quoi, je me vois dans l'obligation de refuser le reste d'un projet et me délaisse de toute responsabilité pour les travaux ainsi réalisés en dehors de mes recommandations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IA & Edge Computing Section -->
+    <section id="expertise" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="gradient-bg rounded-3xl p-8 md:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
+                <!-- Background Decoration -->
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 opacity-10">
+                    <i class="fas fa-network-wired text-9xl"></i>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold mb-6">
+                            Niveau Supérieur
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Intelligence Artificielle & Edge Computing</h2>
+                        <p class="text-blue-100 text-lg mb-6 leading-relaxed">
+                            Besoin d'automatiser des tâches complexes nécessitant de l'analyse en temps réel ? Je conçois des systèmes IA performants et financièrement accessibles.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <div class="bg-brand-light rounded-full p-1 mt-0.5"><i class="fas fa-check text-white text-xs"></i></div>
+                                <span><strong>Reconnaissance visuelle :</strong> Faciale, détection d'objets ou d'anomalies.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-brand-light rounded-full p-1 mt-0.5"><i class="fas fa-check text-white text-xs"></i></div>
+                                <span><strong>Matériel spécialisé :</strong> Expertise Raspberry Pi couplé à la puce IA Hailo (réputée pour sa puissance de calcul à coût abordable).</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-brand-light rounded-full p-1 mt-0.5"><i class="fas fa-check text-white text-xs"></i></div>
+                                <span><strong>Modèles de Langage (LLM) :</strong> Code, intégration de LLM locaux et entraînement personnalisé.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                        <i class="fas fa-brain text-5xl text-brand-light mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-4">Des projets de niveau professionnel</h3>
+                        <p class="text-blue-100 mb-6">
+                            L'IA n'est plus réservée aux géants de la technologie. Grâce à une vaste bibliothèque de références et de projets concrets, je déploie des solutions professionnelles d'intelligence artificielle directement chez vous ou dans votre entreprise.
+                        </p>
+                        <a href="mailto:brandbc18@gmail.com" class="inline-block w-full text-center bg-white text-brand-dark font-bold py-3 px-6 rounded-xl hover:bg-gray-100 transition-colors">
+                            Parler de votre idée d'IA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="apropos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Mécanique et technologie" class="rounded-2xl shadow-xl object-cover h-96 w-full">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-6">La technique au service de votre imagination</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Au-delà de mes compétences en électronique et en informatique, je possède une solide expérience en <strong>construction</strong> et en <strong>mécanique industrielle et automobile</strong>.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Cet atout majeur m'aide aisément à réaliser des projets complets de bout en bout. Je ne m'arrête pas à la programmation d'une puce : je peux concevoir la structure, intégrer les moteurs, sécuriser l'installation et livrer un produit fini et robuste.
+                    </p>
+                    <div class="border-l-4 border-brand-light pl-6 py-2 italic text-gray-700 text-xl font-medium">
+                        "Je vous ouvre les portes de votre imagination pour transformer vos idées en possibilités concrètes."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA & Contact Section -->
+    <section class="py-24 bg-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Prêt à lancer votre projet ?</h2>
+            <p class="text-xl text-blue-200 mb-10">
+                Qu'il s'agisse d'une simple réparation ou d'un projet d'automatisation complexe, je suis à votre disposition.
+            </p>
+            
+            <div class="bg-white rounded-2xl p-8 md:p-12 shadow-2xl max-w-2xl mx-auto">
+                <div class="w-20 h-20 bg-brand-light/10 rounded-full flex items-center justify-center text-brand-light text-4xl mx-auto mb-6">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">Contactez-moi directement</h3>
+                <p class="text-gray-600 mb-8">Pour toute demande de devis, d'information ou de réparation.</p>
+                
+                <a href="mailto:brandbc18@gmail.com" class="block w-full bg-brand-dark hover:bg-brand-mid text-white text-xl font-bold py-5 px-6 rounded-xl transition-all duration-300 shadow-md flex items-center justify-center gap-3">
+                    <i class="fas fa-envelope"></i> brandbc18@gmail.com
+                </a>
+                <p class="mt-4 text-sm text-gray-500">
+                    Cliquez sur le bouton ci-dessus pour ouvrir votre messagerie.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <!-- Rappel du Logo -->
+                <i class="fas fa-microchip text-brand-light text-2xl"></i>
+                <span class="text-white font-bold tracking-wider">AUTOMADOMOTIQUE <span class="font-normal text-brand-light">BBC</span></span>
+            </div>
+            
+            <div class="text-center md:text-right text-sm">
+                <p>&copy; <span id="year"></span> Automadomotique & Réparation BBC. Tous droits réservés.</p>
+                <p class="mt-1">Travailleur autonome spécialisé en électronique et intégration IA.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts pour l'interactivité de base -->
+    <script>
+        // Mettre à jour l'année automatiquement
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Fermer le menu mobile lors d'un clic sur un lien
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
